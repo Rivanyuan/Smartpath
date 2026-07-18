@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  smartpath:
+    build: .
+    container_name: smartpath_app
+    ports:
+      - "8000:8000"
+    volumes:
+      - smartpath_data:/app/data
+    environment:
+      - SQLITE_DB_PATH=/app/data/smartpath.db
+    restart: always
+
+volumes:
+  smartpath_data:
